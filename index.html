@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestro Tiempo Juntos ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#f8f8f8,#ececec);
+padding:20px;
+text-align:center;
+}
+
+.card{
+max-width:750px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 20px rgba(0,0,0,.15);
+}
+
+.envelope{
+font-size:110px;
+animation:flotar 2s infinite;
+}
+
+h1,h2,h3{
+color:#555;
+}
+
+p{
+line-height:1.8;
+font-size:18px;
+color:#444;
+margin-top:15px;
+}
+
+button{
+margin-top:20px;
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:15px;
+background:#ff7da8;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#letter{
+display:none;
+}
+
+#contadorBox{
+display:none;
+margin-top:30px;
+padding:20px;
+border-radius:15px;
+background:#fafafa;
+}
+
+#contador{
+font-size:24px;
+font-weight:bold;
+color:#ff4d88;
+margin-top:15px;
+line-height:1.6;
+}
+
+#cat{
+display:none;
+margin-top:25px;
+}
+
+.cat{
+font-size:90px;
+animation:flotar 2s infinite;
+}
+
+#kissResult{
+margin-top:15px;
+font-size:22px;
+font-weight:bold;
+color:#ff4d88;
+}
+
+@keyframes flotar{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="inicio">
+
+<div class="envelope">💌</div>
+
+<h2>
+Tienes un mensaje especial de alguien que te ama mucho ❤️
+</h2>
+
+<button onclick="abrirCarta()">
+Abrir sobre
+</button>
+
+</div>
+
+<div id="letter">
+
+<h2>
+Para mi Estefisita hermocha 😍🩶
+</h2>
+
+<p>
+
+Feliz cumple mes mi amor ❤️
+
+<br><br>
+
+Cada día que paso con vos se convierte en un recuerdo que guardo con muchísimo cariño.
+
+<br><br>
+
+Gracias por estar conmigo, por escucharme, por hacerme reír y por acompañarme incluso cuando estamos lejos.
+
+<br><br>
+
+Hay muchas cosas bonitas en mi vida, pero una de las más bonitas eres vos.
+
+<br><br>
+
+Te amo muchísimo ❤️
+
+</p>
+
+<div id="contadorBox">
+
+<h3>⏳ Nuestro tiempo juntos ❤️</h3>
+
+<div id="contador"></div>
+
+<p>
+Y cada segundo que pasa te amo un poquito más ❤️
+</p>
+
+<button onclick="mostrarGato()">
+Tengo algo para vos 🌹
+</button>
+
+</div>
+
+<div id="cat">
+
+<div class="cat">
+🐱🌹
+</div>
+
+<p>
+Esto es de tu bebé fuerte para ti ❤️
+</p>
+
+<button onclick="besito()">
+Dame un besito 😘
+</button>
+
+<div id="kissResult"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function abrirCarta(){
+
+document.getElementById("inicio").style.display="none";
+
+document.getElementById("letter").style.display="block";
+
+document.getElementById("contadorBox").style.display="block";
+
+}
+
+function mostrarGato(){
+
+document.getElementById("cat").style.display="block";
+
+}
+
+function besito(){
+
+document.getElementById("kissResult").innerHTML =
+"💋 Besito reclamado exitosamente 💋";
+
+}
+
+function actualizarContador(){
+
+const inicio = new Date("2025-04-07T00:00:00");
+
+const ahora = new Date();
+
+let diferencia = ahora - inicio;
+
+let segundosTotales = Math.floor(diferencia/1000);
+
+let dias = Math.floor(segundosTotales/86400);
+
+segundosTotales %= 86400;
+
+let horas = Math.floor(segundosTotales/3600);
+
+segundosTotales %= 3600;
+
+let minutos = Math.floor(segundosTotales/60);
+
+let segundos = segundosTotales % 60;
+
+document.getElementById("contador").innerHTML =
+dias + " días<br>" +
+horas + " horas<br>" +
+minutos + " minutos<br>" +
+segundos + " segundos ❤️";
+
+}
+
+setInterval(actualizarContador,1000);
+
+actualizarContador();
+
+</script>
+
+</body>
+  </html>
